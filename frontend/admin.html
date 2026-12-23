@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Portal – EventSphere</title>
+  <meta name="description" content="Manage events and moderate participant feedback.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="admin">
+  <header class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="EventSphere home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+        </span>
+        <span>EventSphere<span class="brand-sub">Event Feedback Management System</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="events.html" data-nav="events">Events</a></li>
+          <li><a href="dashboard.html" data-nav="dashboard">Dashboard</a></li>
+          <li><a href="login.html" data-nav="login">Admin</a></li>
+          <li class="nav-cta"><a href="feedback.html" data-nav="feedback">Feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-shell" id="adminApp" hidden>
+    <aside class="sidebar" aria-label="Admin navigation">
+      <div class="who"><strong id="adminName">Admin</strong><small id="adminEmail"></small></div>
+      <button class="side-link active" data-section="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Overview</button>
+      <button class="side-link" data-section="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Events</button>
+      <button class="side-link" data-section="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Feedback</button>
+      <div class="side-spacer"></div>
+      <button class="side-link" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button>
+    </aside>
+
+    <div class="admin-main">
+      <section id="sec-dashboard" class="active">
+        <div class="admin-title"><h1>Admin Overview</h1></div>
+        <div class="stat-grid">
+          <div class="stat"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><strong id="statEvents">–</strong><span>Total events</span></div></div>
+          <div class="stat"><div class="feature-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><strong id="statFeedback">–</strong><span>Feedback entries</span></div></div>
+          <div class="stat"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></div><div><strong id="statAverage">–</strong><span>Average rating</span></div></div>
+          <div class="stat"><div class="feature-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><strong id="statParticipants">–</strong><span>Participants</span></div></div>
+        </div>
+        <div class="dash-grid">
+          <div class="panel"><h3>Rating Distribution</h3><div id="ratingBars"></div></div>
+          <div class="panel"><h3>Top Reviewed Events</h3><ul class="list-plain" id="topEvents"></ul></div>
+        </div>
+        <div class="dash-grid">
+          <div class="panel" style="grid-column:1/-1"><h3>Recent Feedback</h3><ul class="list-plain" id="recentFeedback"></ul></div>
+        </div>
+      </section>
+
+      <section id="sec-events">
+        <div class="admin-title">
+          <h1>Event Management</h1>
+          <button class="btn btn-primary btn-sm" id="addEventBtn">+ Add Event</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Category</th><th>Date</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="eventsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-feedback">
+        <div class="admin-title"><h1>Feedback Moderation</h1><span class="badge" id="adminFbCount">0 entries</span></div>
+        <div class="toolbar">
+          <div class="field grow search-wrap">
+            <label class="sr-only" for="adminFbSearch">Search feedback</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="adminFbSearch" placeholder="Search by name, message, or event">
+          </div>
+          <div class="field"><label class="sr-only" for="adminFbEvent">Filter by event</label><select id="adminFbEvent"><option value="">All events</option></select></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Participant</th><th>Event</th><th>Rating</th><th>Message</th><th>Submitted</th><th>Actions</th></tr></thead>
+            <tbody id="feedbackBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="adminFbPagination"></div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="eventDialog" aria-labelledby="eventDialogTitle">
+    <div class="modal-head"><h3 id="eventDialogTitle">Add event</h3><button class="modal-close" data-close-dialog aria-label="Close">&times;</button></div>
+    <form id="eventForm" novalidate>
+      <div class="modal-body">
+        <div id="eventFormAlert" class="alert" role="alert"></div>
+        <input type="hidden" name="eventId">
+        <div class="form-grid">
+          <div class="field full"><label for="evName">Event name <span class="req">*</span></label><input type="text" id="evName" name="name" maxlength="120" required></div>
+          <div class="field full"><label for="evDescription">Description <span class="req">*</span></label><textarea id="evDescription" name="description" maxlength="1000" style="min-height:100px" required></textarea></div>
+          <div class="field"><label for="evDate">Date <span class="req">*</span></label><input type="date" id="evDate" name="date" required></div>
+          <div class="field"><label for="evCategory">Category <span class="req">*</span></label><select id="evCategory" name="category" required><option value="">Select</option><option value="Technical">Technical</option><option value="Cultural">Cultural</option><option value="Workshop">Workshop</option><option value="Seminar">Seminar</option><option value="Sports">Sports</option><option value="Other">Other</option></select></div>
+          <div class="field full"><label for="evLocation">Location <span class="req">*</span></label><input type="text" id="evLocation" name="location" maxlength="150" required></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="eventSaveBtn"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Save event</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" aria-labelledby="detailTitle">
+    <div class="modal-head"><h3 id="detailTitle">Feedback details</h3><button class="modal-close" data-close-dialog aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot"><button class="btn btn-ghost btn-sm" data-close-dialog>Close</button></div>
+  </dialog>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="modal-head"><h3 id="confirmTitle">Are you sure?</h3></div>
+    <div class="modal-body"><p id="confirmMessage" class="text-muted" style="margin:0"></p></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-sm" id="confirmCancel" type="button">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="confirmOk" type="button"><span class="btn-label">Delete</span></button>
+    </div>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

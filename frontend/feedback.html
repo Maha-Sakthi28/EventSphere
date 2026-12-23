@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit Feedback – EventSphere</title>
+  <meta name="description" content="Rate an event from 1 to 5 stars and share detailed feedback and suggestions.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="feedback">
+  <header class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="EventSphere home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+        </span>
+        <span>EventSphere<span class="brand-sub">Event Feedback Management System</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="events.html" data-nav="events">Events</a></li>
+          <li><a href="dashboard.html" data-nav="dashboard">Dashboard</a></li>
+          <li><a href="login.html" data-nav="login">Admin</a></li>
+          <li class="nav-cta"><a href="feedback.html" data-nav="feedback">Feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow orange">Participant Feedback</span>
+        <h1>Share Your Event Feedback</h1>
+        <p>Your feedback is saved directly in our SQLite database and helps organizers enhance future sessions. Email addresses are kept private.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:42px">
+      <div class="container" style="max-width:840px">
+        <div class="form-card">
+          <div id="formAlert" class="alert" role="alert"></div>
+          <form id="feedbackForm" novalidate>
+            <div class="form-grid">
+              <div class="field" data-field="name">
+                <label for="name">Full Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" maxlength="80" placeholder="e.g. Priya Sharma" required>
+                <span class="field-error" id="err-name"></span>
+              </div>
+
+              <div class="field" data-field="email">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" maxlength="150" placeholder="you@example.com" required>
+                <div class="field-hint"><span>Never shown on the public dashboard.</span></div>
+                <span class="field-error" id="err-email"></span>
+              </div>
+
+              <div class="field full" data-field="event_id">
+                <label for="event_id">Select Event <span class="req">*</span></label>
+                <select id="event_id" name="event_id" required>
+                  <option value="">Choose an event...</option>
+                </select>
+                <span class="field-error" id="err-event_id"></span>
+              </div>
+
+              <div class="field" data-field="rating">
+                <span class="label" id="ratingLabel">Overall Rating <span class="req">*</span></span>
+                <div class="star-input" role="radiogroup" aria-labelledby="ratingLabel">
+                  <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="5 stars">5 stars<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+                  <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">4 stars<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+                  <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">3 stars<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+                  <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">2 stars<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+                  <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">1 star<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+                </div>
+                <span class="rating-caption" id="ratingCaption" aria-live="polite"></span>
+                <span class="field-error" id="err-rating"></span>
+              </div>
+
+              <div class="field" data-field="category">
+                <label for="category">Focus Area</label>
+                <select id="category" name="category">
+                  <option value="General">General</option>
+                  <option value="Content">Content</option>
+                  <option value="Organization">Organization</option>
+                  <option value="Venue">Venue</option>
+                  <option value="Speakers">Speakers</option>
+                  <option value="Food & Refreshments">Food &amp; Refreshments</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" id="err-category"></span>
+              </div>
+
+              <div class="field full" data-field="message">
+                <label for="message">Feedback Message <span class="req">*</span></label>
+                <textarea id="message" name="message" maxlength="1000" placeholder="Share what stood out and how the session went (minimum 10 characters)..." required></textarea>
+                <div class="field-hint">
+                  <span>Required · 10 to 1000 characters</span>
+                  <span id="messageCounter">0 / 1000</span>
+                </div>
+                <span class="field-error" id="err-message"></span>
+              </div>
+
+              <div class="field full" data-field="suggestions">
+                <label for="suggestions">Suggestions for Improvement <span class="text-muted" style="font-weight:500">(Optional)</span></label>
+                <textarea id="suggestions" name="suggestions" maxlength="500" style="min-height:95px" placeholder="Any topics, pacing, or logistics suggestions for future events?"></textarea>
+                <div class="field-hint">
+                  <span>Optional · up to 500 characters</span>
+                  <span id="suggestionsCounter">0 / 500</span>
+                </div>
+                <span class="field-error" id="err-suggestions"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn" style="margin-top:24px">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Submit Feedback</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+            </span>
+            <span>EventSphere<span class="brand-sub" style="color:#94a3b8">Event Feedback Management System</span></span>
+          </a>
+          <p>Full Stack Event Feedback Management System powered by Node.js, Express, and SQLite.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="feedback.html">Submit Feedback</a></li>
+            <li><a href="dashboard.html">Feedback Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Administration</h4>
+          <ul>
+            <li><a href="login.html">Admin Sign In</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year></span> Mahasakthi Manikandan · Full Stack Development Intern</span>
+        <span>Sysslan IT Solutions · EventSphere</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>

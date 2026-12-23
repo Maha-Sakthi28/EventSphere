@@ -1,0 +1,17 @@
+{
+  "name": "event-feedback-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EventSphere – Full Stack Event Feedback Management System (Sysslan IT Solutions Internship)",
+  "scripts": {
+    "install:all": "npm --prefix backend install",
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "seed": "npm --prefix backend run seed",
+    "seed:reset": "npm --prefix backend run seed:reset",
+    "test": "npm --prefix backend test",
+    "check": "npm --prefix backend run check"
+  },
+  "author": "Mahasakthi Manikandan",
+  "license": "MIT"
+}
